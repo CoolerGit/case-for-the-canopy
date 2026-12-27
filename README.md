@@ -28,6 +28,8 @@ When you present, the grades are revealed and the developer attacks your weakest
 
 **Print the brief.** Win all three hearings and you can print an A4 brief that cites every plant back to its record and source, so anyone can check the case for themselves.
 
+**Learn as you go.** The first time you play, four short notes walk you through the goal, finding plants, reading the clues and building your case, with one more at your first hearing. Each shows only once. The full tutorial is the Field guide: open it from "How to play" on the title screen, the Field guide button in the forest or at the hearing, or the pause menu (Esc). It covers the goal, keyboard and touch controls, grading, the clues on every card, the hearing, the case board and credibility, and the game pauses while it's open.
+
 ## What the terms mean
 
 - **GBIF** (Global Biodiversity Information Facility) is an open, international database of where plants and animals have been seen, pooled from museums, universities and citizen scientists on apps like iNaturalist. Each record is one species, at one place, on one date, with an ID anyone can look up.
