@@ -1,62 +1,82 @@
 # Case for the Canopy
 
-A browser game set in Shah Alam Community Forest, a real forest in Selangor with a real road being built through it. You walk the forest collecting real plant records as evidence, then defend them at a hearing against a developer who goes after your weakest card first.
+A road is being built through Shah Alam Community Forest in Selangor, Malaysia. In this browser game you walk that forest, collect real plant records as evidence, and defend them at a hearing where a developer tears apart your weakest card first.
 
-![The hearing: the developer has revealed the grades, and the yellow creeper was a trap](docs/hearing.jpg)
+The forest, the road and every plant in the game are real. The developer, the hearing and the claims are fictional, and they don't represent any real person, company or government body.
 
-**Play it:** https://case-for-the-canopy.vercel.app
-**Demo video:** _link added on submission_
+**[Play it in your browser](https://case-for-the-canopy.vercel.app).** No download or account needed, and it works on phones too.
 
-Built solo for [CrackleHacks 2026](https://cracklehacks.devpost.com/) (theme: Plants), 25 to 31 December 2026.
+![The hearing: the grades are revealed and the yellow creeper turns out to be a trap](docs/hearing.jpg)
 
 ## How it plays
 
-The forest map is drawn from OpenStreetMap: the trails, the streams, the forest boundary and the road itself, which is [way 1352630127](https://www.openstreetmap.org/way/1352630127), tagged `highway=construction`. Every marker in the forest is a real GBIF plant record placed where someone recorded it; there are 65 of them across 39 species, all within a kilometre of the road. Walk up to one and its evidence card opens, with photos, a range map of Peninsular Malaysia, its native status from Kew's World Checklist of Vascular Plants and a published source for what it does in the forest.
+**Walk the forest.** The map is drawn from OpenStreetMap, so the trails, streams, forest boundary and the road under construction ([way 1352630127](https://www.openstreetmap.org/way/1352630127)) all sit where they do in real life. Every marker is a real plant record, placed where someone recorded it: 65 records of 39 species, all within a kilometre of the road.
 
-![Walking the forest, with the road under construction cutting through it](docs/walk.jpg)
+![Walking the forest, with the road cutting through it](docs/walk.jpg)
 
-The card never shows its grade. You keep up to six cards, judging from the clues (how accurate the location is, how far it sits from the road, whether it's native and whether anyone has published its role), and take them to the hearing. The developer makes three claims, and each one needs specific proof: a canopy and an understory to show it isn't scrub, a rare plant to show it's worth stopping a road for, and plants that hold the soil and grow in wet ground to show the damage won't stay inside the forest. When you present, the grades are revealed and the developer attacks your weakest card, then the next weakest, until one holds. Traps and inferred cards break, cost you credibility and leave your case file for good; if credibility hits zero, the panel stops listening.
+**Read the evidence.** Walk up to a plant and its evidence card opens, with photos, a map of where else it grows in Peninsular Malaysia, whether it's native, and a published source for what it does in the forest. The card never tells you how strong the evidence is. You judge that from the clues, and you can only keep six cards.
 
-Win all three hearings and the panel sides with the forest. You can then print an A4 brief that cites every plant back to its GBIF record and published source.
+**Defend it at the hearing.** The developer makes three claims, and each needs specific proof:
 
-The developer, the hearing and the claims are fictional. They don't quote or represent any real person, company or government body. The forest, the road and every plant record are real.
-
-## How a card gets its grade
-
-No grade is decided by AI. `src/rules.js` sets them with fixed rules, and `npm test` checks them:
-
-| Grade | Rule |
+| The developer says | You need to show |
 |---|---|
-| Observed | A native plant with a published role, an openly licensed photo and a location accurate to 100 m or better, within 250 m of the road |
-| Cited | The same, but more than 250 m from the road or without a usable photo |
-| Inferred | No published role, or a location only good to more than 100 m |
-| Trap | Invasive, introduced or cultivated, so it says nothing about the native forest |
+| "It's scrub, and a road through scrub harms nothing." | Tall trees forming a canopy, and the shade plants beneath them |
+| "Name one thing here worth stopping a road for." | A rare plant |
+| "Whatever happens inside this forest stays inside it." | Plants that hold the soil, and plants that grow in wet ground |
 
-The current snapshot holds 5 observed, 12 cited, 31 inferred and 17 trap records. Native status comes from Kew's distribution data for Malaya (TDWG code MLY), read through the GBIF API. Roles come from Malaysian sources first (MyBIS, FRIM, the Sarawak Forest Department and Malaysian university journals), then regional Malesian ones; a plant only counts as rare if a Malaysian source says it's threatened or endemic and uncommon.
+When you present, the grades are revealed and the developer attacks your weakest card, then the next weakest, until one holds. Weak cards break, cost you credibility and leave your case file for good. Hit zero credibility and the panel stops listening.
+
+**Print the brief.** Win all three hearings and you can print an A4 brief that cites every plant back to its record and source, so anyone can check the case for themselves.
+
+## What the terms mean
+
+- **GBIF** (Global Biodiversity Information Facility) is an open, international database of where plants and animals have been seen, pooled from museums, universities and citizen scientists on apps like iNaturalist. Each record is one species, at one place, on one date, with an ID anyone can look up.
+- **Kew** is the Royal Botanic Gardens, Kew. Its World Checklist of Vascular Plants lists where each plant species is native, which is how the game decides whether a plant belongs in Malaysia.
+- **Native** plants grow here naturally. **Introduced** ones were brought in by people, and **invasive** ones are introduced plants that spread and push out the native forest.
+- **Location accuracy** is how far a record's pin could be from where the plant was. The best records here are accurate to a few metres, while one fern's pin could be 31 km out, which makes it useless as proof of anything near the road.
+
+## How a card is graded
+
+No AI decides a grade. Fixed rules in [`src/rules.js`](src/rules.js) do, and `npm test` checks them.
+
+| Grade | Rule | At the hearing |
+|---|---|---|
+| Observed | Native, with a published role, a photo, a location accurate to 100 m or better, and within 250 m of the road | Holds |
+| Cited | The same, but farther than 250 m from the road or without a usable photo | Holds |
+| Inferred | No published role, or a location too rough to trust | Breaks |
+| Trap | Invasive, introduced or planted, so it says nothing about the native forest | Breaks |
+
+The current data has 5 Observed, 12 Cited, 31 Inferred and 17 Trap records. Native status comes from Kew's data for Malaya. Roles come from Malaysian sources first, such as MyBIS, FRIM, the Sarawak Forest Department and Malaysian university journals, and a plant only counts as rare if a Malaysian source calls it threatened or endemic.
 
 ## How Graphify is used
 
-I used [Graphify](https://graphify.com/) in two places, and the game would lose two features without it.
+[Graphify](https://graphify.com/) turns a folder of files into a knowledge graph. The game uses it in two ways.
 
-1. **The case graph.** `scripts/build-casefile.mjs` writes 57 Markdown notes into `casefile/`: one per species, one per kind of evidence and one per claim, linked to each other with relative links. `graphify extract` turns them into a knowledge graph of 57 nodes and 60 edges, which `scripts/export-graph.mjs` exports to `data/graph.json`. In the game, that graph powers the case board (each claim, the proof it needs and the cards that give it, plus a button that marks the plants in the forest that could fill a gap), the "Connected evidence" section on every card and the field notes at each hearing. You can explore the graph itself at [/case-graph.html](https://case-for-the-canopy.vercel.app/case-graph.html). Grades are left out of the notes on purpose, so the graph can give hints without giving away a hidden grade.
-2. **The code graph.** I ran Graphify over the game's own source; it found 146 nodes and 337 edges, all committed in [`docs/graphify-out/`](docs/graphify-out/) with its report and an interactive `graph.html`, so anyone can see how the modules fit together before reading them.
+**The case graph powers the hints.** [`scripts/build-casefile.mjs`](scripts/build-casefile.mjs) writes 57 linked Markdown notes into [`casefile/`](casefile/): one per species, one per kind of evidence, one per claim and one for the forest. Graphify turns them into a graph of 57 nodes and 60 edges, exported to [`data/graph.json`](data/graph.json). The game reads that graph for:
 
-Relative links mattered more than I expected: my first version used Obsidian-style `[[wikilinks]]`, and Graphify recovered 26 of 50 links. Switching to relative Markdown links got all 52.
+- the case board, which follows each claim to the evidence it needs and the plants that give it, then marks those plants in the forest;
+- the "Connected evidence" section on every card;
+- the field notes at each hearing.
 
-Graphify uses Gemini as its extraction backend, and that is the only place Gemini appears. It runs once at build time; nothing in the game calls an AI model while you play.
+Graphify marks every edge it builds from written notes as inferred, so the game treats the graph as a hint, never as proof. Grades are kept out of the notes on purpose, so a hint can't give one away. Explore it at [/case-graph.html](https://case-for-the-canopy.vercel.app/case-graph.html).
+
+**The code graph maps the game itself.** Graphify run over `src/` gives 146 nodes and 337 edges in 9 clusters, committed in [`docs/graphify-out/`](docs/graphify-out/) with its report and an interactive `graph.html`.
+
+One thing worth knowing if you try this: I first linked the notes with `[[wikilinks]]`, and Graphify picked up 26 of 50 links. Relative Markdown links got all 52.
+
+Graphify uses Gemini to read the notes. That's the only AI in the project, it only runs when the graph is rebuilt, and nothing calls an AI model while you play.
 
 ## Run it locally
 
 ```bash
-git clone https://github.com/CoolerGit/forest-that-testifies.git
-cd forest-that-testifies
+git clone https://github.com/CoolerGit/case-for-the-canopy.git
+cd case-for-the-canopy
 npm install
 npm run dev      # http://localhost:5173
 npm test         # grading and hearing rules
-npm run build    # static site in dist/
 ```
 
-The game itself needs no keys. Only rebuilding the case graph does:
+The game needs no keys. Only rebuilding the case graph does:
 
 ```bash
 uv tool install "graphifyy[gemini]"
@@ -64,14 +84,14 @@ cp .env.example .env    # add GEMINI_API_KEY from https://aistudio.google.com/ap
 npm run build:graph
 ```
 
-`npm run build:data` rebuilds `data/evidence.json` from GBIF, Kew and the role sources.
+`npm run build:data` rebuilds the plant data from GBIF, Kew and the role sources.
 
-## What's live and what's saved
+## About the data
 
-The plant records are a saved GBIF snapshot from 25 December 2026, and the game labels it on screen ("Saved GBIF snapshot, 25 Dec 2026"). I saved them rather than fetching live because each record needs its native status, role source and grade worked out before it can be played, and a record that changes mid-game would change its grade. The main photo for each record is copied into `public/photos`, and the extra gallery photos load from GBIF; every photo shows its CC licence and photographer on the card.
+The plant records are a saved GBIF snapshot from 25 December 2026, labelled on screen. They're saved rather than fetched live because every record needs its native status, source and grade checked before it can be played. The main photo for each record ships with the game, the gallery photos load from GBIF, and every card credits its photographer and licence.
 
 ## Credits
 
-Plant records from [GBIF](https://www.gbif.org/) contributors, mostly iNaturalist observers, each credited on its card. Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Native status from the [World Checklist of Vascular Plants](https://powo.science.kew.org/) (Royal Botanic Gardens, Kew). Fonts are Chillax and Gambetta from [Fontshare](https://www.fontshare.com/).
+Plant records from [GBIF](https://www.gbif.org/) contributors, mostly iNaturalist observers. Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Native status from the [World Checklist of Vascular Plants](https://powo.science.kew.org/), Royal Botanic Gardens, Kew. Fonts: Chillax and Gambetta from [Fontshare](https://www.fontshare.com/).
 
-Made by [CoolerDude](https://github.com/CoolerGit).
+Built solo for [CrackleHacks 2026](https://cracklehacks.devpost.com/) by [CoolerDude](https://github.com/CoolerGit).
